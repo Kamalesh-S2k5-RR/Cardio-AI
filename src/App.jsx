@@ -1,42 +1,33 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { initializeApp } from 'firebase/app';
-import { 
-    getAuth, 
-    onAuthStateChanged, 
-    createUserWithEmailAndPassword, 
-    signInWithEmailAndPassword, 
-    signOut 
-} from 'firebase/auth';
-import { 
-    getFirestore, 
-    collection, 
-    doc, 
-    setDoc, 
-    getDoc,
-    addDoc, 
-    updateDoc, 
-    onSnapshot, 
-    serverTimestamp,
-    query
-} from 'firebase/firestore';
+
 // NOTE: To fix the compilation error, please run `npm install jspdf` in your terminal.
 import { jsPDF } from 'jspdf';
 
-// --- IMPORTANT: PASTE YOUR FIREBASE CONFIGURATION HERE ---
+// --- 1. ALL FIREBASE IMPORTS ---
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "firebase/auth";
+import { getFirestore, doc, setDoc, getDoc, addDoc, collection, query, onSnapshot, serverTimestamp, updateDoc } from "firebase/firestore";
+
+// --- 2. FIREBASE CONFIGURATION ---
+// IMPORTANT: Replace these dummy values with the actual keys from your new Firebase project console!
 const firebaseConfig = {
- apiKey: "AIzaSyAgYoEBztR2xJM-uQp53WhOJZDiif-BkDs",
-  authDomain: "cardio-predict-ai.firebaseapp.com",
-  projectId: "cardio-predict-ai",
-  storageBucket: "cardio-predict-ai.firebasestorage.app",
-  messagingSenderId: "496971831989",
-  appId: "1:496971831989:web:f002a6929984e87bc0fcfc",
-  measurementId: "G-Z62Q08BD7E"
+  apiKey: "AIzaSyBtnpqQn47doHiOH3axE7KWbDzylT0Dvt4",
+  authDomain: "cardio-ai-3c8da.firebaseapp.com",
+  projectId: "cardio-ai-3c8da",
+  storageBucket: "cardio-ai-3c8da.firebasestorage.app",
+  messagingSenderId: "136789661528",
+  appId: "1:136789661528:web:dd6a78788766898a11b72d",
+  measurementId: "G-YP4H2FW6NJ"
 };
 
-// --- Firebase Initialization ---
+// --- 3. FIREBASE INITIALIZATION ---
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const analytics = getAnalytics(app);
+const auth = getAuth(app); 
 const db = getFirestore(app);
+
+// --- Reusable UI Components ---
 
 // --- Reusable UI Components ---
 
