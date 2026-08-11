@@ -5,7 +5,7 @@ import { jsPDF } from 'jspdf';
 
 // --- 1. ALL FIREBASE IMPORTS ---
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+//import { getAnalytics } from "firebase/analytics";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "firebase/auth";
 import { getFirestore, doc, setDoc, getDoc, addDoc, collection, query, onSnapshot, serverTimestamp, updateDoc } from "firebase/firestore";
 
@@ -23,7 +23,7 @@ const firebaseConfig = {
 
 // --- 3. FIREBASE INITIALIZATION ---
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app);
 const auth = getAuth(app); 
 const db = getFirestore(app);
 
